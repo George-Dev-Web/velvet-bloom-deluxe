@@ -2,15 +2,27 @@ from datetime import datetime
 from flask_sqlalchemy import SQLAlchemy
 from app import db
 
+class User(db.Model):
+    __tablename__ = "users"
+    id = db.Column(db.BigInteger, primary_key=True)
+    email = db.Column(db.String(255), nullable=False, unique=True)
+    password_hash = db.Column(db.String(255), nullable=False)
+    full_name = db.Column(db.String(255), nullable=False)
+    role = db.Column(db.String(20), default="staff")
+    is_active = db.Column(db.Boolean, default=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
 class Customer(db.Model):
     __tablename__ = "customers"
     id = db.Column(db.BigInteger, primary_key=True)
+    user_id = db.Column(db.BigInteger, db.ForeignKey("users.id"))
     full_name = db.Column(db.String(255), nullable=False)
     phone = db.Column(db.String(32), nullable=False)
     email = db.Column(db.String(255))
     notes = db.Column(db.Text)
     design_preferences = db.Column(db.JSON)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    user = db.relationship("User", backref="customers")
 
 class ProductCategory(db.Model):
     __tablename__ = "product_categories"
@@ -93,3 +105,52 @@ class Enquiry(db.Model):
     status = db.Column(db.String(30), default="new")
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     customer = db.relationship("Customer", backref="enquiries")
+
+class Order(db.Model):
+    __tablename__ = "orders"
+    id = db.Column(db.BigInteger, primary_key=True)
+    reference = db.Column(db.String(32), nullable=False, unique=True)
+    customer_id = db.Column(db.BigInteger, db.ForeignKey("customers.id"), nullable=False)
+    enquiry_id = db.Column(db.BigInteger, db.ForeignKey("enquiries.id"))
+    status = db.Column(db.String(50), default="new_enquiry")
+    cake_specifications = db.Column(db.JSON)
+    production_notes = db.Column(db.Text)
+    required_date = db.Column(db.Date)
+    fulfilment_type = db.Column(db.String(20))
+    delivery_location = db.Column(db.String(255))
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    customer = db.relationship("Customer", backref="orders")
+    enquiry = db.relationship("Enquiry", backref="orders")
+
+class OrderStatusHistory(db.Model):
+    __tablename__ = "order_status_history"
+    id = db.Column(db.BigInteger, primary_key=True)
+    order_id = db.Column(db.BigInteger, db.ForeignKey("orders.id"), nullable=False)
+    previous_status = db.Column(db.String(64))
+    new_status = db.Column(db.String(64), nullable=False)
+    changed_by_user_id = db.Column(db.BigInteger, db.ForeignKey("users.id"))
+    note = db.Column(db.Text)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    order = db.relationship("Order", backref="status_history")
+
+class AuditLog(db.Model):
+    __tablename__ = "audit_logs"
+    id = db.Column(db.BigInteger, primary_key=True)
+    user_id = db.Column(db.BigInteger, db.ForeignKey("users.id"))
+    action = db.Column(db.String(120), nullable=False)
+    entity_type = db.Column(db.String(80), nullable=False)
+    entity_id = db.Column(db.BigInteger)
+    details = db.Column(db.JSON)
+    ip_address = db.Column(db.String(45))
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+class Notification(db.Model):
+    __tablename__ = "notifications"
+    id = db.Column(db.BigInteger, primary_key=True)
+    user_id = db.Column(db.BigInteger, db.ForeignKey("users.id"))
+    type = db.Column(db.String(80), nullable=False)
+    title = db.Column(db.String(200), nullable=False)
+    message = db.Column(db.Text, nullable=False)
+    is_read = db.Column(db.Boolean, default=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)

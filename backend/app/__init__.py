@@ -13,8 +13,13 @@ def create_app(config_name="development"):
 
     from app.api.public import public_bp
     from app.api.enquiries import enquiries_bp
+    from app.api.auth import auth_bp
+    from app.api.admin import admin_bp
+
     app.register_blueprint(public_bp, url_prefix="/api")
     app.register_blueprint(enquiries_bp, url_prefix="/api")
+    app.register_blueprint(auth_bp, url_prefix="/api")
+    app.register_blueprint(admin_bp, url_prefix="/api")
 
     @app.errorhandler(404)
     def not_found(_error):

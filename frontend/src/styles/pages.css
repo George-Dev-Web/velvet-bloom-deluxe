@@ -1,0 +1,21 @@
+.page { padding: var(--space-lg) 0; }
+.lead { max-width: 720px; color: rgba(242, 233, 223, 0.82); }
+.section { padding: var(--space-lg) 0; }
+.section--alt { background: linear-gradient(180deg, rgba(71, 18, 28, 0.55), rgba(38, 7, 12, 0.9)); }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.card { background: rgba(71, 18, 28, 0.55); border: 1px solid rgba(195, 151, 119, 0.2); border-radius: var(--radius-md); padding: 1.25rem; color: var(--warm-porcelain); }
+.card__image, .product__image, .gallery-item__image { width: 100%; aspect-ratio: 4 / 5; border-radius: var(--radius-sm); background: linear-gradient(135deg, #47121c, #26070c); border: 1px solid rgba(195, 151, 119, 0.2); margin-bottom: 1rem; }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+.filters { display: grid; grid-template-columns: 1fr 220px; gap: 1rem; margin: 2rem 0; }
+input, select, textarea { width: 100%; padding: 0.85rem 1rem; border: 1px solid rgba(195, 151, 119, 0.3); border-radius: var(--radius-sm); background: rgba(38, 7, 12, 0.65); color: var(--warm-porcelain); font-family: var(--font-body); }
+textarea { min-height: 120px; resize: vertical; }
+.form { display: grid; gap: 1rem; max-width: 760px; margin-top: 2rem; }
+.form h3 { margin: 1rem 0 0; color: var(--champagne); }
+.form-status { color: var(--champagne); }
+.product__layout { display: grid; grid-template-columns: minmax(280px, 420px) 1fr; gap: 3rem; margin-top: 2rem; }
+.price { color: var(--rose-gold); font-weight: 700; }
+.cta { text-align: center; background: rgba(71, 18, 28, 0.55); border: 1px solid rgba(195, 151, 119, 0.2); border-radius: var(--radius-md); padding: var(--space-md); }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; margin-top: 2rem; }
+.faq { border-bottom: 1px solid rgba(195, 151, 119, 0.15); padding-bottom: 1rem; margin-bottom: 1rem; }
+.back-link { display: inline-block; margin-bottom: 1rem; }
+@media (max-width: 760px) { .filters, .product__layout { grid-template-columns: 1fr; } }
